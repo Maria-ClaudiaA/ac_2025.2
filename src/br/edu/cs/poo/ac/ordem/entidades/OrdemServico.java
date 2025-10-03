@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -13,7 +14,7 @@ import java.time.format.DateTimeFormatter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class OrdemServico {
+public class OrdemServico implements Serializable {
     private Cliente cliente;
     private PrecoBase precoBase;
     private Notebook notebook;
@@ -22,7 +23,7 @@ public class OrdemServico {
     private int prazoEmDias;
     private double valor;
 
-    public LocalDate getDataEstimada() {
+    public LocalDate getDataEstimadaEntrega() {
         return this.dataHoraAbertura.toLocalDate().plusDays(this.prazoEmDias);
     }
 
@@ -36,9 +37,11 @@ public class OrdemServico {
             idTipo = "XX";
         }
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyMMddHHmm");
-        String dataFormatada = this.dataHoraAbertura.format(formatter);
+        DateTimeFormatter fullFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmm");
+        String dataFormatada = this.dataHoraAbertura.format(fullFormatter);
         String cpfCnpj = this.cliente.getCpfCnpj();
+
+        String ano = fullFormatter.format(this.dataHoraAbertura).substring(0, 4);
 
         if (this.cliente.isCnpj()) {
             return idTipo + dataFormatada + cpfCnpj;
@@ -46,7 +49,7 @@ public class OrdemServico {
             DateTimeFormatter formatterCpf = DateTimeFormatter.ofPattern("MMddHHmm");
             String dataCpf = this.dataHoraAbertura.format(formatterCpf);
 
-            return dataCpf + "000" + cpfCnpj;
+            return idTipo + ano + dataCpf + "000" + cpfCnpj;
         }
     }
 }
