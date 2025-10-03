@@ -3,6 +3,7 @@ package br.edu.cs.poo.ac.ordem.entidades;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDate;
 
@@ -18,6 +19,7 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor // Adicionado para facilitar o uso em frameworks (JPA, Spring, etc.)
+@EqualsAndHashCode(of = "numeroOrdemServico")
 public class FechamentoOrdemServico {
 
     private String numeroOrdemServico;

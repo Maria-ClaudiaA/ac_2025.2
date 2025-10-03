@@ -3,6 +3,7 @@ package br.edu.cs.poo.ac.ordem.entidades;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Objects;
 
 public class Cliente implements Serializable {
     private String cpfCnpj;
@@ -41,6 +42,28 @@ public class Cliente implements Serializable {
     //apenas get
     public LocalDate getDataCadastro() {
         return dataCadastro;
+    }
+
+    //implementação necessária para ClienteDAO
+
+    @Override
+    public boolean equals(Object o) {
+        // 1. O objeto é o mesmo na memória?
+        if (this == o) return true;
+        // 2. O objeto é nulo ou de uma classe diferente?
+        if (o == null || getClass() != o.getClass()) return false;
+
+        // 3. Converte para Cliente
+        Cliente cliente = (Cliente) o;
+
+        // 4. A igualdade é definida APENAS pelo cpfCnpj
+        return Objects.equals(cpfCnpj, cliente.cpfCnpj);
+    }
+
+    @Override
+    public int hashCode() {
+        // O hashCode deve ser baseado APENAS no campo usado no equals
+        return Objects.hash(cpfCnpj);
     }
 
     public int getIdadeCadastro() {
