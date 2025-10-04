@@ -42,6 +42,26 @@ public class StringUtils {
     }
 
     /**
+     * Verifica se o tamanho da String é estritamente menor que um limite específico.
+     * Deve ser adicionada para o teste testTamanhoMenor funcionar.
+     */
+    public static boolean tamanhoMenor(String str, int tamanho) {
+
+        // Se o limite for negativo, nenhuma string com tamanho >= 0 será menor que ele.
+        if (tamanho < 0) {
+            return false;
+        }
+
+        // Trata String NULA como tendo tamanho 0 para fins de comparação.
+        if (str == null) {
+            return 0 < tamanho; // 0 < tamanho
+        }
+
+        // Comparação padrão: tamanho da string é estritamente menor que o limite.
+        return str.length() < tamanho;
+    }
+
+    /**
      * Verifica se a String corresponde a um padrão básico de e-mail.
      */
     public static boolean emailValido(String email) {

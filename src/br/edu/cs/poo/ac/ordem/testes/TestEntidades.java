@@ -22,20 +22,10 @@ public class TestEntidades {
             new Contato("xxx@yyy.com.br", "81999999999", false), DATA1);
     private static final Cliente CLI2 = new Cliente("23456789011234", "Cliente 2",
             new Contato("zzz@yyy.com.br", "81899999999", false), DATA2);
-    private static final Notebook NOTE = Notebook.builder()
-            .serial("123456")
-            .descricao("Notebook 1")
-            .ehNovo(true)
-            .valorEstimado(2000.0)
-            .carregaDadosSensiveis(true) // O campo local
-            .build();
-    private static final Desktop DESK = Desktop.builder()
-            .serial("12345678901")
-            .descricao("Desktop 1")
-            .ehNovo(false)
-            .valorEstimado(1000.0)
-            .ehServidor(false) // O campo local
-            .build();
+    private static final Notebook NOTE = new Notebook("123456", "Notebook 1", true,
+            4500.0, false);
+    private static final Desktop DESK = new Desktop("34567890", "Desktop 1", false,
+            3000.0, false);
 
     @Test
     public void testeIdadeCadastroCliente() {
