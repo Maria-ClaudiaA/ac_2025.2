@@ -1,5 +1,6 @@
 package br.edu.cs.poo.ac.ordem.mediators;
 
+import java.time.LocalDate;
 import br.edu.cs.poo.ac.ordem.entidades.Cliente;
 import br.edu.cs.poo.ac.ordem.entidades.Contato;
 import br.edu.cs.poo.ac.ordem.daos.ClienteDAO;
@@ -10,12 +11,10 @@ import br.edu.cs.poo.ac.utils.ListaString;
 
 public class ClienteMediator {
 
-    // 1. Singleton
     private static ClienteMediator instancia;
     private ClienteDAO clienteDAO;
 
     private ClienteMediator() {
-        // Inicializa a dependência do DAO (a ser preenchido por você)
         this.clienteDAO = new ClienteDAO();
     }
 
@@ -26,106 +25,121 @@ public class ClienteMediator {
         return instancia;
     }
 
-    // --- Metodo de Validação (Reusado nos métodos CRUD) ---
-
     public ResultadoMediator validar(Cliente cliente) {
         ListaString erros = new ListaString();
 
         if (cliente == null) {
-            erros.adicionar("Cliente não pode ser nulo.");
-            // validado=false, operacaoRealizada=false
+            erros.adicionar("Cliente não informado");
             return new ResultadoMediator(false, false, erros);
         }
 
         // 1. Validação de CPF/CNPJ
         String cpfCnpj = cliente.getCpfCnpj();
         if (StringUtils.estaVazia(cpfCnpj)) {
-            erros.adicionar("CPF/CNPJ não pode ser vazio.");
+            erros.adicionar("CPF/CNPJ não informado");
         } else {
             ResultadoValidacaoCPFCNPJ resultadoCpfCnpj = ValidadorCPFCNPJ.validarCPFCNPJ(cpfCnpj);
 
-            // Verifica se houve erro na validação de CPF/CNPJ
             if (resultadoCpfCnpj.getErroValidacao() != null) {
                 String mensagemErro = resultadoCpfCnpj.getErroValidacao().getMensagem();
-                erros.adicionar("Validação de CPF/CNPJ falhou: " + mensagemErro);
+                erros.adicionar(mensagemErro);
             }
         }
 
         // 2. Validação de Nome
         if (StringUtils.estaVazia(cliente.getNome())) {
-            erros.adicionar("Nome não pode ser vazio.");
-        } else if (StringUtils.tamanhoExcedido(cliente.getNome(), 100)) {
-            erros.adicionar("Nome excede 100 caracteres.");
+            erros.adicionar("Nome não informado");
+        } else if (StringUtils.tamanhoExcedido(cliente.getNome(), 50)) {
+            erros.adicionar("Nome tem mais de 50 caracteres");
         }
 
-        // 3. Validação de Contato (Email)
+        // 3. Validação de Contato
         Contato contato = cliente.getContato();
-        // A checagem de Contato e Email depende da estrutura de Contato.java
-        // Cliente.java tem Contato contato; Contato.java tem getEmail()
-        if (contato == null || StringUtils.estaVazia(contato.getEmail())) {
-            erros.adicionar("E-mail de Contato não pode ser nulo/vazio.");
-        } else if (!StringUtils.emailValido(contato.getEmail())) {
-            erros.adicionar("E-mail inválido.");
+        if (contato == null) {
+            erros.adicionar("Contato não informado");
         }
 
-        // Retorna o resultado. validado=true se a lista de erros estiver vazia.
-        // operacaoRealizada é sempre false, pois é apenas um metodo de validação.
+        // 4. Validação de Data de Cadastro
+        LocalDate dataCadastro = cliente.getDataCadastro();
+        if (dataCadastro == null) {
+            erros.adicionar("Data do cadastro não informada");
+        } else if (dataCadastro.isAfter(LocalDate.now())) {
+            erros.adicionar("Data do cadastro não pode ser posterior à data atual");
+        }
+
+        // 5. Validação detalhada de Contato (somente se não for null)
+        if (contato != null) {
+            String email = contato.getEmail();
+            String celular = contato.getCelular();
+            boolean ehZap = contato.isEhZap();
+
+            boolean emailVazio = StringUtils.estaVazia(email);
+            boolean celularVazio = StringUtils.estaVazia(celular);
+
+            // Verifica se ambos estão vazios
+            if (emailVazio && celularVazio) {
+                erros.adicionar("Celular e e-mail não foram informados");
+            } else {
+                // Valida email se informado
+                if (!emailVazio && !StringUtils.emailValido(email)) {
+                    erros.adicionar("E-mail está em um formato inválido");
+                }
+
+                // Valida celular se informado
+                if (!celularVazio && !StringUtils.telefoneValido(celular)) {
+                    erros.adicionar("Celular está em um formato inválido");
+                }
+
+                // Verifica se zap está ativo mas celular não foi informado
+                if (ehZap && celularVazio) {
+                    erros.adicionar("Celular não informado e indicador de zap ativo");
+                }
+            }
+        }
+
         return new ResultadoMediator(erros.tamanho() == 0, false, erros);
     }
 
-    // --- Métodos CRUD ---
-
     public ResultadoMediator incluir(Cliente cliente) {
-        // 1. Validação de regras de negócio
         ResultadoMediator resultadoValidacao = validar(cliente);
 
         if (!resultadoValidacao.isValidado()) {
-            // Se a validação falhou, retorna o resultado já preenchido com erros.
             return resultadoValidacao;
         }
 
-        // 2. Validação de regras de persistência (ex: duplicidade)
         ListaString errosCrud = new ListaString();
 
-        // Assume que ClienteDAO.buscar(cpfCnpj) retorna Cliente ou null
         if (clienteDAO.buscar(cliente.getCpfCnpj()) != null) {
-            errosCrud.adicionar("Cliente já cadastrado com este CPF/CNPJ.");
-            // validado=true (regras de negócio ok), operacaoRealizada=false
+            errosCrud.adicionar("CPF/CNPJ já existente");
             return new ResultadoMediator(true, false, errosCrud);
         }
 
-        // 3. Tenta incluir no DAO
         try {
-            // Assume que clienteDAO.incluir(cliente) não lança Exception ou retorna sucesso
             clienteDAO.incluir(cliente);
-            // Sucesso: validado=true, operacaoRealizada=true, sem erros
-            return new ResultadoMediator(true, true, null);
+            return new ResultadoMediator(true, true, new ListaString());
         } catch (Exception e) {
-            // Em caso de erro do DAO (simulando uma exceção de persistência)
             errosCrud.adicionar("Erro ao incluir cliente no banco de dados: " + e.getMessage());
             return new ResultadoMediator(true, false, errosCrud);
         }
     }
 
     public ResultadoMediator alterar(Cliente cliente) {
-        // 1. Validação de regras de negócio
         ResultadoMediator resultadoValidacao = validar(cliente);
+
         if (!resultadoValidacao.isValidado()) {
             return resultadoValidacao;
         }
 
         ListaString errosCrud = new ListaString();
 
-        // 2. Validação de regras de persistência (ex: se o cliente existe)
         if (clienteDAO.buscar(cliente.getCpfCnpj()) == null) {
-            errosCrud.adicionar("Cliente a ser alterado não encontrado.");
+            errosCrud.adicionar("CPF/CNPJ inexistente");
             return new ResultadoMediator(true, false, errosCrud);
         }
 
-        // 3. Tenta alterar no DAO
         try {
             clienteDAO.alterar(cliente);
-            return new ResultadoMediator(true, true, null);
+            return new ResultadoMediator(true, true, new ListaString());
         } catch (Exception e) {
             errosCrud.adicionar("Erro ao alterar cliente no banco de dados: " + e.getMessage());
             return new ResultadoMediator(true, false, errosCrud);
@@ -135,25 +149,19 @@ public class ClienteMediator {
     public ResultadoMediator excluir(String cpfCnpj) {
         ListaString erros = new ListaString();
 
-        // 1. Validação mínima
         if (StringUtils.estaVazia(cpfCnpj)) {
-            erros.adicionar("CPF/CNPJ para exclusão não pode ser vazio.");
-            // validado=false, operacao=false
+            erros.adicionar("CPF/CNPJ não informado");
             return new ResultadoMediator(false, false, erros);
         }
 
-        // 2. Checa se existe para exclusão
         if (clienteDAO.buscar(cpfCnpj) == null) {
-            erros.adicionar("Cliente a ser excluído não encontrado.");
-            // validado=true (o CPF/CNPJ em si é ok), operacao=false
+            erros.adicionar("CPF/CNPJ inexistente");
             return new ResultadoMediator(true, false, erros);
         }
 
-        // 3. Tenta excluir no DAO
         try {
             clienteDAO.excluir(cpfCnpj);
-            // Sucesso
-            return new ResultadoMediator(true, true, null);
+            return new ResultadoMediator(true, true, new ListaString());
         } catch (Exception e) {
             erros.adicionar("Erro ao excluir cliente no banco de dados: " + e.getMessage());
             return new ResultadoMediator(true, false, erros);
@@ -164,7 +172,6 @@ public class ClienteMediator {
         if (StringUtils.estaVazia(cpfCnpj)) {
             return null;
         }
-        // Assume que clienteDAO.buscar(cpfCnpj) existe e retorna Cliente ou null
         return clienteDAO.buscar(cpfCnpj);
     }
 }
