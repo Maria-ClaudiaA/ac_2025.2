@@ -247,4 +247,102 @@ public class EquipamentoMediator {
         }
         return desktopDAO.buscarPorIdTipoSerial(idTipoSerial);
     }
+
+    // ... dentro da classe EquipamentoMediator ...
+
+    public ResultadoMediator incluirEquipamento(DadosEquipamento dados) {
+        ResultadoMediator resValidacao = validar(dados);
+        if (!resValidacao.isValidado()) {
+            return resValidacao;
+        }
+
+        // 1. Tenta buscar para verificar se já existe (Inclusão não permite serial repetido)
+        if ("DE".equals(dados.getIdTipo())) {
+            Desktop existente = desktopDAO.buscarPorIdTipoSerial(dados.getIdTipo() + dados.getSerial());
+            if (existente != null) {
+                ListaString erros = new ListaString();
+                erros.adicionar("Serial de desktop já existente");
+                return new ResultadoMediator(true, false, erros);
+            }
+
+            // 2. CRIAÇÃO DA ENTIDADE CORRETA (DESKTOP)
+            Desktop novoDesktop = new Desktop(
+                    dados.getSerial(),
+                    dados.getDescricao(),
+                    dados.isEhNovo(),
+                    dados.getValorEstimado(),
+                    dados.isPropEspec() // Aqui é o ehServidor
+            );
+            desktopDAO.incluir(novoDesktop);
+
+        } else if ("NO".equals(dados.getIdTipo())) {
+            Notebook existente = notebookDAO.buscarPorIdTipoSerial(dados.getIdTipo() + dados.getSerial());
+            if (existente != null) {
+                ListaString erros = new ListaString();
+                erros.adicionar("Serial de notebook já existente");
+                return new ResultadoMediator(true, false, erros);
+            }
+
+            // 2. CRIAÇÃO DA ENTIDADE CORRETA (NOTEBOOK)
+            Notebook novoNotebook = new Notebook(
+                    dados.getSerial(),
+                    dados.getDescricao(),
+                    dados.isEhNovo(),
+                    dados.getValorEstimado(),
+                    dados.isPropEspec() // Aqui é o carregaDadosSensiveis
+            );
+            notebookDAO.incluir(novoNotebook);
+        }
+
+        // 3. Retorno de sucesso
+        return new ResultadoMediator(true, true, new ListaString());
+    }
+
+    // ... dentro da classe EquipamentoMediator ...
+
+    public ResultadoMediator alterarEquipamento(DadosEquipamento dados) {
+        ResultadoMediator resValidacao = validar(dados);
+        if (!resValidacao.isValidado()) {
+            return resValidacao;
+        }
+
+        String idTipoSerial = dados.getIdTipo() + dados.getSerial();
+        boolean operacaoRealizada = false;
+
+        if ("DE".equals(dados.getIdTipo())) {
+            Desktop existente = desktopDAO.buscarPorIdTipoSerial(idTipoSerial);
+            if (existente == null) {
+                ListaString erros = new ListaString();
+                erros.adicionar("Serial de desktop não existente");
+                return new ResultadoMediator(true, false, erros);
+            }
+
+            // 2. ATUALIZAÇÃO DOS ATRIBUTOS
+            existente.setDescricao(dados.getDescricao());
+            existente.setEhNovo(dados.isEhNovo());
+            existente.setValorEstimado(dados.getValorEstimado());
+            existente.setEhServidor(dados.isPropEspec()); // Atualiza a propriedade específica
+
+            operacaoRealizada = desktopDAO.alterar(existente);
+
+        } else if ("NO".equals(dados.getIdTipo())) {
+            Notebook existente = notebookDAO.buscarPorIdTipoSerial(idTipoSerial);
+            if (existente == null) {
+                ListaString erros = new ListaString();
+                erros.adicionar("Serial de notebook não existente");
+                return new ResultadoMediator(true, false, erros);
+            }
+
+            // 2. ATUALIZAÇÃO DOS ATRIBUTOS
+            existente.setDescricao(dados.getDescricao());
+            existente.setEhNovo(dados.isEhNovo());
+            existente.setValorEstimado(dados.getValorEstimado());
+            existente.setCarregaDadosSensiveis(dados.isPropEspec()); // Atualiza a propriedade específica
+
+            operacaoRealizada = notebookDAO.alterar(existente);
+        }
+
+        // 3. Retorno
+        return new ResultadoMediator(true, operacaoRealizada, new ListaString());
+    }
 }

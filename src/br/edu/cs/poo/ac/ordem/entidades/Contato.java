@@ -36,4 +36,6 @@ public class Contato implements Serializable {
     public void setEhZap(boolean ehZap) {
         this.ehZap = ehZap;
     }
+
+
 }
