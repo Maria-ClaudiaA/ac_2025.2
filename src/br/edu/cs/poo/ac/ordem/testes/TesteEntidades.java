@@ -14,9 +14,9 @@ import br.edu.cs.poo.ac.ordem.entidades.Notebook;
 import br.edu.cs.poo.ac.ordem.entidades.OrdemServico;
 import br.edu.cs.poo.ac.ordem.entidades.PrecoBase;
 
-public class TestEntidades extends TesteAbstrato {
+public class TesteEntidades extends TesteAbstrato {
 
-    public TestEntidades() {
+    public TesteEntidades() {
         super(Cliente.class);
     }
 

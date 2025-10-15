@@ -12,7 +12,7 @@ import br.edu.cs.poo.ac.ordem.mediators.ClienteMediator;
 import br.edu.cs.poo.ac.ordem.mediators.ResultadoMediator;
 import br.edu.cs.poo.ac.utils.ListaString;
 
-public class TestClienteMediator extends TesteAbstrato {
+public class TesteClienteMediator extends TesteAbstrato {
     private static final String CPF_CNPJ_INEXISTENTE = "CPF/CNPJ inexistente";
     private static final String CNPJ_VALIDO = "26055259000123";
     private static final String OUTRO_CPF_VALIDO = "61232801046";
@@ -26,7 +26,7 @@ public class TestClienteMediator extends TesteAbstrato {
     private static final String CONTATO_NAO_INFORMADO = "Contato não informado";
     private static final String NOME_NAO_INFORMADO = "Nome não informado";
     private ClienteMediator mediator = ClienteMediator.getInstancia();
-    public TestClienteMediator() {
+    public TesteClienteMediator() {
         super(Cliente.class);
     }
 

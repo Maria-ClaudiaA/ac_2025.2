@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static br.edu.cs.poo.ac.utils.StringUtils.*;
 
-public class TestStringUtils {
+public class TesteStringUtils {
     @Test
     public void testeStringVazia() {
         Assertions.assertTrue(estaVazia(null));

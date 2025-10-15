@@ -17,7 +17,7 @@ import br.edu.cs.poo.ac.ordem.mediators.EquipamentoMediator;
 import br.edu.cs.poo.ac.ordem.mediators.ResultadoMediator;
 import br.edu.cs.poo.ac.utils.ListaString;
 
-public class TestEquipamentoMediator extends TesteAbstrato {
+public class TesteEquipamentoMediator extends TesteAbstrato {
     private static final String SERIAL_DO_NOTEBOOK_NAO_EXISTENTE = "Serial do notebook não existente";
     private static final String SERIAL_DO_DESKTOP_NAO_EXISTENTE = "Serial do desktop não existente";
     private static final String ID_DO_TIPO_SERIAL_DO_NOTEBOOK_NAO_INFORMADO = "Id do tipo + serial do notebook não informado";
@@ -29,7 +29,7 @@ public class TestEquipamentoMediator extends TesteAbstrato {
     private static final String DESCRICAO_TEM_MAIS_DE_150_CARACTERES = "Descrição tem mais de 150 caracteres";
     private CadastroObjetos cadastroDesktop = new CadastroObjetos(Desktop.class);
     private EquipamentoMediator mediator = EquipamentoMediator.getInstancia();
-    public TestEquipamentoMediator() {
+    public TesteEquipamentoMediator() {
         super(Notebook.class);
     }
     @BeforeEach
