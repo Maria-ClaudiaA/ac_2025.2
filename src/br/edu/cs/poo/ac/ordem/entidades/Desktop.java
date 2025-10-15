@@ -15,7 +15,6 @@ import lombok.EqualsAndHashCode;
 public class Desktop extends Equipamento {
     private boolean ehServidor;
 
-    // Construtor específico exigido pelos testes (5 argumentos)
     public Desktop(String serial, String descricao, boolean ehNovo, double valorEstimado, boolean ehServidor) {
         super(serial, descricao, ehNovo, valorEstimado);
         this.ehServidor = ehServidor;

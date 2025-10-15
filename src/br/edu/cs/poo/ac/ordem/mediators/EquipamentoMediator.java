@@ -25,7 +25,6 @@ public class EquipamentoMediator {
         return INSTANCIA;
     }
 
-    // Validação para DadosEquipamento
     public ResultadoMediator validar(DadosEquipamento dados) {
         ListaString erros = new ListaString();
 
@@ -248,15 +247,12 @@ public class EquipamentoMediator {
         return desktopDAO.buscarPorIdTipoSerial(idTipoSerial);
     }
 
-    // ... dentro da classe EquipamentoMediator ...
-
     public ResultadoMediator incluirEquipamento(DadosEquipamento dados) {
         ResultadoMediator resValidacao = validar(dados);
         if (!resValidacao.isValidado()) {
             return resValidacao;
         }
 
-        // 1. Tenta buscar para verificar se já existe (Inclusão não permite serial repetido)
         if ("DE".equals(dados.getIdTipo())) {
             Desktop existente = desktopDAO.buscarPorIdTipoSerial(dados.getIdTipo() + dados.getSerial());
             if (existente != null) {
@@ -265,13 +261,12 @@ public class EquipamentoMediator {
                 return new ResultadoMediator(true, false, erros);
             }
 
-            // 2. CRIAÇÃO DA ENTIDADE CORRETA (DESKTOP)
             Desktop novoDesktop = new Desktop(
                     dados.getSerial(),
                     dados.getDescricao(),
                     dados.isEhNovo(),
                     dados.getValorEstimado(),
-                    dados.isPropEspec() // Aqui é o ehServidor
+                    dados.isPropEspec()
             );
             desktopDAO.incluir(novoDesktop);
 
@@ -283,22 +278,19 @@ public class EquipamentoMediator {
                 return new ResultadoMediator(true, false, erros);
             }
 
-            // 2. CRIAÇÃO DA ENTIDADE CORRETA (NOTEBOOK)
             Notebook novoNotebook = new Notebook(
                     dados.getSerial(),
                     dados.getDescricao(),
                     dados.isEhNovo(),
                     dados.getValorEstimado(),
-                    dados.isPropEspec() // Aqui é o carregaDadosSensiveis
+                    dados.isPropEspec()
             );
             notebookDAO.incluir(novoNotebook);
         }
 
-        // 3. Retorno de sucesso
         return new ResultadoMediator(true, true, new ListaString());
     }
 
-    // ... dentro da classe EquipamentoMediator ...
 
     public ResultadoMediator alterarEquipamento(DadosEquipamento dados) {
         ResultadoMediator resValidacao = validar(dados);
@@ -317,11 +309,10 @@ public class EquipamentoMediator {
                 return new ResultadoMediator(true, false, erros);
             }
 
-            // 2. ATUALIZAÇÃO DOS ATRIBUTOS
             existente.setDescricao(dados.getDescricao());
             existente.setEhNovo(dados.isEhNovo());
             existente.setValorEstimado(dados.getValorEstimado());
-            existente.setEhServidor(dados.isPropEspec()); // Atualiza a propriedade específica
+            existente.setEhServidor(dados.isPropEspec());
 
             operacaoRealizada = desktopDAO.alterar(existente);
 
@@ -333,16 +324,14 @@ public class EquipamentoMediator {
                 return new ResultadoMediator(true, false, erros);
             }
 
-            // 2. ATUALIZAÇÃO DOS ATRIBUTOS
             existente.setDescricao(dados.getDescricao());
             existente.setEhNovo(dados.isEhNovo());
             existente.setValorEstimado(dados.getValorEstimado());
-            existente.setCarregaDadosSensiveis(dados.isPropEspec()); // Atualiza a propriedade específica
+            existente.setCarregaDadosSensiveis(dados.isPropEspec());
 
             operacaoRealizada = notebookDAO.alterar(existente);
         }
 
-        // 3. Retorno
         return new ResultadoMediator(true, operacaoRealizada, new ListaString());
     }
 }

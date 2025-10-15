@@ -18,7 +18,6 @@ public class Cliente implements Serializable {
         this.dataCadastro = dataCadastro;
     }
 
-    //apenas get
     public String getCpfCnpj() {
         return cpfCnpj;
     }
@@ -39,30 +38,24 @@ public class Cliente implements Serializable {
         this.contato = contato;
     }
 
-    //apenas get
     public LocalDate getDataCadastro() {
         return dataCadastro;
     }
 
-    //implementação necessária para ClienteDAO
 
     @Override
     public boolean equals(Object o) {
-        // 1. O objeto é o mesmo na memória?
         if (this == o) return true;
-        // 2. O objeto é nulo ou de uma classe diferente?
+
         if (o == null || getClass() != o.getClass()) return false;
 
-        // 3. Converte para Cliente
         Cliente cliente = (Cliente) o;
 
-        // 4. A igualdade é definida APENAS pelo cpfCnpj
         return Objects.equals(cpfCnpj, cliente.cpfCnpj);
     }
 
     @Override
     public int hashCode() {
-        // O hashCode deve ser baseado APENAS no campo usado no equals
         return Objects.hash(cpfCnpj);
     }
 

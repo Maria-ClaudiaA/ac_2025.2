@@ -33,7 +33,6 @@ public class ClienteMediator {
             return new ResultadoMediator(false, false, erros);
         }
 
-        // 1. Validação de CPF/CNPJ
         String cpfCnpj = cliente.getCpfCnpj();
         if (StringUtils.estaVazia(cpfCnpj)) {
             erros.adicionar("CPF/CNPJ não informado");
@@ -46,20 +45,17 @@ public class ClienteMediator {
             }
         }
 
-        // 2. Validação de Nome
         if (StringUtils.estaVazia(cliente.getNome())) {
             erros.adicionar("Nome não informado");
         } else if (StringUtils.tamanhoExcedido(cliente.getNome(), 50)) {
             erros.adicionar("Nome tem mais de 50 caracteres");
         }
 
-        // 3. Validação de Contato
         Contato contato = cliente.getContato();
         if (contato == null) {
             erros.adicionar("Contato não informado");
         }
 
-        // 4. Validação de Data de Cadastro
         LocalDate dataCadastro = cliente.getDataCadastro();
         if (dataCadastro == null) {
             erros.adicionar("Data do cadastro não informada");
@@ -67,7 +63,6 @@ public class ClienteMediator {
             erros.adicionar("Data do cadastro não pode ser posterior à data atual");
         }
 
-        // 5. Validação detalhada de Contato (somente se não for null)
         if (contato != null) {
             String email = contato.getEmail();
             String celular = contato.getCelular();
@@ -76,21 +71,17 @@ public class ClienteMediator {
             boolean emailVazio = StringUtils.estaVazia(email);
             boolean celularVazio = StringUtils.estaVazia(celular);
 
-            // Verifica se ambos estão vazios
             if (emailVazio && celularVazio) {
                 erros.adicionar("Celular e e-mail não foram informados");
             } else {
-                // Valida email se informado
                 if (!emailVazio && !StringUtils.emailValido(email)) {
                     erros.adicionar("E-mail está em um formato inválido");
                 }
 
-                // Valida celular se informado
                 if (!celularVazio && !StringUtils.telefoneValido(celular)) {
                     erros.adicionar("Celular está em um formato inválido");
                 }
 
-                // Verifica se zap está ativo mas celular não foi informado
                 if (ehZap && celularVazio) {
                     erros.adicionar("Celular não informado e indicador de zap ativo");
                 }

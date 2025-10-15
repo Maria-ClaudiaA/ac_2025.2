@@ -54,24 +54,18 @@ public class OrdemServico implements Serializable {
         }
     }
 
-    //implementação necessária para OrdemServicoDAO
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        // Converte para OrdemServico
         OrdemServico that = (OrdemServico) o;
 
-        // A igualdade é definida APENAS pelo número da ordem (getNumero())
-        // Usamos Objects.equals para lidar com a possibilidade de getNumero() retornar null.
         return Objects.equals(this.getNumero(), that.getNumero());
     }
 
     @Override
     public int hashCode() {
-        // O hashCode deve ser baseado APENAS no campo usado no equals
         return Objects.hash(this.getNumero());
     }
 }

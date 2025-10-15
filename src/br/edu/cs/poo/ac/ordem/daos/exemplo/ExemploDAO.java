@@ -3,12 +3,7 @@ package br.edu.cs.poo.ac.ordem.daos.exemplo;
 import java.io.Serializable;
 
 import br.edu.cs.poo.ac.ordem.daos.DAOGenerico;
-/**
- *
- * O identificador único por objeto de Exemplo é o seu código, que será usado nos métodos
- * para verificar a existência no cadastro de um objeto com um dado identificador único.
- *
- */
+
 public class ExemploDAO extends DAOGenerico {
     public ExemploDAO() {
         super(Exemplo.class);

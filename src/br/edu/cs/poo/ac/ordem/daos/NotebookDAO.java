@@ -6,7 +6,6 @@ import br.edu.cs.poo.ac.ordem.entidades.Notebook;
 public class NotebookDAO extends DAOGenerico {
 
     public NotebookDAO() {
-        // Chamar construtor da classe mãe
         super(Notebook.class);
     }
 
