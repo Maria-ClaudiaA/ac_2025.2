@@ -1,31 +1,27 @@
 package br.edu.cs.poo.ac.ordem.daos;
 
-//import br.edu.cesarschool.next.oo.persistenciaobjetos.CadastroObjetos;
 import br.edu.cs.poo.ac.ordem.entidades.Desktop;
 
 public class DesktopDAO extends DAOGenerico {
 
-    public DesktopDAO() {
-        super(Desktop.class);
+    @Override
+    protected Class<?> getClasseEntidade() {
+        return Desktop.class;
     }
 
     public void incluir(Desktop desk) {
-        String id = desk.getIdTipo() + desk.getSerial();
-        cadastroObjetos.incluir(desk, id);
+        super.incluir(desk);
     }
 
     public boolean alterar(Desktop desk) {
-        String id = desk.getIdTipo() + desk.getSerial();
-        cadastroObjetos.alterar(desk, id);
-        return true;
+        return super.alterar(desk);
     }
 
     public Desktop buscarPorIdTipoSerial(String idTipoSerial) {
-        return (Desktop) cadastroObjetos.buscar(idTipoSerial);
+        return (Desktop) super.buscar(idTipoSerial);
     }
 
     public boolean excluir(String idTipoSerial) {
-        cadastroObjetos.excluir(idTipoSerial);
-        return true;
+        return super.excluir(idTipoSerial);
     }
 }

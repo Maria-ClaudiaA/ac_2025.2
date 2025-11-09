@@ -1,11 +1,12 @@
 package br.edu.cs.poo.ac.ordem.entidades;
 
-import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Objects;
 
-public class Cliente implements Serializable {
+import br.edu.cs.poo.ac.utils.Registro;
+
+public class Cliente implements Registro {
     private String cpfCnpj;
     private String nome;
     private Contato contato;
@@ -16,6 +17,15 @@ public class Cliente implements Serializable {
         this.nome = nome;
         this.contato = contato;
         this.dataCadastro = dataCadastro;
+    }
+
+    @Override
+    public String getId() {
+        return this.cpfCnpj;
+    }
+
+    public boolean isCnpj() {
+        return this.cpfCnpj != null && (this.cpfCnpj.length() == 14);
     }
 
     public String getCpfCnpj() {
@@ -42,15 +52,11 @@ public class Cliente implements Serializable {
         return dataCadastro;
     }
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-
         if (o == null || getClass() != o.getClass()) return false;
-
         Cliente cliente = (Cliente) o;
-
         return Objects.equals(cpfCnpj, cliente.cpfCnpj);
     }
 
@@ -61,13 +67,5 @@ public class Cliente implements Serializable {
 
     public int getIdadeCadastro() {
         return Period.between(this.dataCadastro, LocalDate.now()).getYears();
-    }
-
-    public boolean isCnpj(){
-        if(this.cpfCnpj == null){
-            return false;
-        }
-        String apenasDigitos = this.cpfCnpj.replaceAll("\\D", "");
-        return apenasDigitos.length() > 11;
     }
 }

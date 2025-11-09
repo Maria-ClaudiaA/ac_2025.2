@@ -5,7 +5,7 @@ import lombok.Setter;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
+import br.edu.cs.poo.ac.utils.Registro;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -15,7 +15,7 @@ import java.util.Objects;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class OrdemServico implements Serializable {
+public class OrdemServico implements Registro {
     private Cliente cliente;
     private PrecoBase precoBase;
     private Notebook notebook;
@@ -67,5 +67,10 @@ public class OrdemServico implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(this.getNumero());
+    }
+
+    @Override
+    public String getId() {
+        return getNumero();
     }
 }
