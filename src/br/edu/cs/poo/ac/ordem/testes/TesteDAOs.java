@@ -3,12 +3,12 @@ package br.edu.cs.poo.ac.ordem.testes;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import br.edu.cs.poo.ac.ordem.daos.ClienteDAO;
 import br.edu.cs.poo.ac.ordem.daos.DAOGenerico;
 import br.edu.cs.poo.ac.ordem.daos.DesktopDAO;
 import br.edu.cs.poo.ac.ordem.daos.FechamentoOrdemServicoDAO;
 import br.edu.cs.poo.ac.ordem.daos.NotebookDAO;
 import br.edu.cs.poo.ac.ordem.daos.OrdemServicoDAO;
+import br.edu.cs.poo.ac.ordem.daos.ClienteDAO;
 
 public class TesteDAOs extends TesteAbstrato {
     public TesteDAOs() {

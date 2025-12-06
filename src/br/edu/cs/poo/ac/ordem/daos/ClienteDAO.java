@@ -9,20 +9,28 @@ public class ClienteDAO extends DAOGenerico {
         return Cliente.class;
     }
 
-    public void incluir(Cliente cliente) {
-        super.incluir(cliente);
-        System.out.println("DAO: Cliente " + cliente.getNome() + " incluído.");
+    public boolean incluir(Cliente cliente) {
+        boolean resultado = super.incluir(cliente);
+        if (resultado) {
+            System.out.println("DAO: Cliente " + cliente.getNome() + " incluído.");
+        }
+        return resultado;
     }
 
-    public void alterar(Cliente cliente) {
-        super.alterar(cliente);
-        System.out.println("DAO: Cliente " + cliente.getNome() + " alterado.");
+    public boolean alterar(Cliente cliente) {
+        boolean resultado = super.alterar(cliente);
+        if (resultado) {
+            System.out.println("DAO: Cliente " + cliente.getNome() + " alterado.");
+        }
+        return resultado;
     }
 
     public boolean excluir(String cpfCnpj) {
-        super.excluir(cpfCnpj);
-        System.out.println("DAO: Cliente com CPF/CNPJ " + cpfCnpj + " excluído.");
-        return false;
+        boolean resultado = super.excluir(cpfCnpj);
+        if (resultado) {
+            System.out.println("DAO: Cliente com CPF/CNPJ " + cpfCnpj + " excluído.");
+        }
+        return resultado;
     }
 
     public Cliente buscar(String cpfCnpj) {

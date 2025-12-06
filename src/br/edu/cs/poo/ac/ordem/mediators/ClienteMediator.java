@@ -1,9 +1,9 @@
 package br.edu.cs.poo.ac.ordem.mediators;
 
 import java.time.LocalDate;
+import br.edu.cs.poo.ac.ordem.daos.ClienteDAO;
 import br.edu.cs.poo.ac.ordem.entidades.Cliente;
 import br.edu.cs.poo.ac.ordem.entidades.Contato;
-import br.edu.cs.poo.ac.ordem.daos.ClienteDAO;
 import br.edu.cs.poo.ac.utils.StringUtils;
 import br.edu.cs.poo.ac.utils.ValidadorCPFCNPJ;
 import br.edu.cs.poo.ac.utils.ResultadoValidacaoCPFCNPJ;
@@ -105,11 +105,11 @@ public class ClienteMediator {
             return new ResultadoMediator(true, false, errosCrud);
         }
 
-        try {
-            clienteDAO.incluir(cliente);
+        boolean sucesso = clienteDAO.incluir(cliente);
+        if (sucesso) {
             return new ResultadoMediator(true, true, new ListaString());
-        } catch (Exception e) {
-            errosCrud.adicionar("Erro ao incluir cliente no banco de dados: " + e.getMessage());
+        } else {
+            errosCrud.adicionar("Erro ao incluir cliente no banco de dados");
             return new ResultadoMediator(true, false, errosCrud);
         }
     }
@@ -128,11 +128,11 @@ public class ClienteMediator {
             return new ResultadoMediator(true, false, errosCrud);
         }
 
-        try {
-            clienteDAO.alterar(cliente);
+        boolean sucesso = clienteDAO.alterar(cliente);
+        if (sucesso) {
             return new ResultadoMediator(true, true, new ListaString());
-        } catch (Exception e) {
-            errosCrud.adicionar("Erro ao alterar cliente no banco de dados: " + e.getMessage());
+        } else {
+            errosCrud.adicionar("Erro ao alterar cliente no banco de dados");
             return new ResultadoMediator(true, false, errosCrud);
         }
     }
@@ -150,11 +150,11 @@ public class ClienteMediator {
             return new ResultadoMediator(true, false, erros);
         }
 
-        try {
-            clienteDAO.excluir(cpfCnpj);
+        boolean sucesso = clienteDAO.excluir(cpfCnpj);
+        if (sucesso) {
             return new ResultadoMediator(true, true, new ListaString());
-        } catch (Exception e) {
-            erros.adicionar("Erro ao excluir cliente no banco de dados: " + e.getMessage());
+        } else {
+            erros.adicionar("Erro ao excluir cliente no banco de dados");
             return new ResultadoMediator(true, false, erros);
         }
     }
