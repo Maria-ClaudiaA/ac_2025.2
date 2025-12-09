@@ -7,7 +7,7 @@ import br.edu.cs.poo.ac.utils.ValidadorCPFCNPJ;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestValidadorCPFCNPJ {
+public class TesteValidadorCPFCNPJ {
 
     // CPF válido: 52998224725
     @Test

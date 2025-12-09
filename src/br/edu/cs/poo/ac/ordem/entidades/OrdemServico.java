@@ -30,7 +30,6 @@ public class OrdemServico implements Registro {
         setEquipamento(equipamento);
     }
 
-    // Getters e Setters
     public Cliente getCliente() {
         return cliente;
     }

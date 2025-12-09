@@ -41,7 +41,6 @@ public class OrdemServicoMediator {
             throw new ExcecaoNegocio(new ResultadoMediator(false, false, erros));
         }
 
-        // Validações básicas
         PrecoBase precoBase = null;
         if (dados.getCodigoPrecoBase() <= 0) {
             erros.adicionar("Código do preço base inválido");
@@ -71,13 +70,11 @@ public class OrdemServicoMediator {
             throw new ExcecaoNegocio(new ResultadoMediator(false, false, erros));
         }
 
-        // Buscar cliente
         Cliente cliente = (Cliente) cadCliente.buscar(cpfCnpj);
         if (cliente == null) {
             erros.adicionar("CPF/CNPJ do cliente não encontrado");
         }
 
-        // Buscar equipamento
         Equipamento equipamento = null;
         if (idEquipamento.startsWith("NO")) {
             equipamento = (Notebook) cadNotebook.buscar(idEquipamento);
@@ -92,17 +89,14 @@ public class OrdemServicoMediator {
             throw new ExcecaoNegocio(new ResultadoMediator(false, false, erros));
         }
 
-        // Validação regra de negócio: REVISAO só para CNPJ
         if (precoBase == PrecoBase.REVISAO && cpfCnpj.length() == 11) {
             erros.adicionar("Prazo e valor não podem ser avaliados pois o preço base é incompatível com cliente pessoa física");
             throw new ExcecaoNegocio(new ResultadoMediator(false, false, erros));
         }
 
-        // Calcular valor e prazo
         double valor = calcularValor(precoBase, cliente, equipamento);
         int prazo = calcularPrazo(precoBase, equipamento);
 
-        // Criar ordem
         OrdemServico ordem = new OrdemServico(cliente, precoBase, equipamento,
                 LocalDateTime.now(), prazo, valor);
         ordem.setVendedor(vendedor);
@@ -154,7 +148,6 @@ public class OrdemServicoMediator {
             throw new ExcecaoNegocio(new ResultadoMediator(false, false, erros));
         }
 
-        // Verificar se passou mais de 2 dias
         long diasPassados = ChronoUnit.DAYS.between(ordem.getDataHoraAbertura(), LocalDateTime.now());
         if (diasPassados > 2) {
             erros.adicionar("Ordem aberta há mais de dois dias não pode ser cancelada");
@@ -245,23 +238,20 @@ public class OrdemServicoMediator {
                 valorBase = ehCnpj ? 240.00 : 180.00;
                 break;
             case MANUTENCAO_EMERGENCIAL:
-                // Para emergencial, o valor já está correto sem acréscimo de notebook
                 valorBase = ehCnpj ? 340.00 : 280.00;
                 break;
             case REVISAO:
-                valorBase = 270.00; // Só CNPJ
+                valorBase = 270.00;
                 break;
             case LIMPEZA:
                 valorBase = ehCnpj ? 250.00 : 210.00;
                 break;
         }
 
-        // Acréscimo de 10% se equipamento novo
         if (ehNovo) {
             valorBase *= 1.10;
         }
 
-        // Acréscimo de 20 se for notebook, EXCETO para MANUTENCAO_EMERGENCIAL
         if (ehNotebook && precoBase != PrecoBase.MANUTENCAO_EMERGENCIAL) {
             valorBase += 20.00;
         }
@@ -270,13 +260,12 @@ public class OrdemServicoMediator {
     }
 
     private int calcularPrazo(PrecoBase precoBase, Equipamento equipamento) {
-        int prazo = 6; // Padrão
+        int prazo = 6;
 
         boolean ehNotebook = equipamento instanceof Notebook;
 
         if (precoBase == PrecoBase.MANUTENCAO_EMERGENCIAL) {
             prazo = 3;
-            // Se for notebook, acrescenta 1 dia
             if (ehNotebook) {
                 prazo = 4;
             }

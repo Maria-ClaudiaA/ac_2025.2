@@ -19,7 +19,6 @@ import br.edu.cs.poo.ac.utils.ListaString;
 public class OrdemServicoFrame extends JFrame {
     private OrdemServicoMediator mediator = OrdemServicoMediator.getInstancia();
 
-    // Componentes Aba Incluir
     private JTextField txtCpfCnpjCliente;
     private JComboBox<String> cmbPrecoBase;
     private JTextField txtIdEquipamento;
@@ -27,7 +26,6 @@ public class OrdemServicoFrame extends JFrame {
     private JButton btnIncluir;
     private JButton btnLimparIncluir;
 
-    // Componentes Aba Cancelar
     private JTextField txtNumeroOrdemCancelar;
     private JButton btnBuscarCancelar;
     private JTextArea txtInfoOrdemCancelar;
@@ -36,7 +34,6 @@ public class OrdemServicoFrame extends JFrame {
     private JButton btnLimparCancelar;
     private OrdemServico ordemParaCancelar;
 
-    // Componentes Aba Fechar
     private JTextField txtNumeroOrdemFechar;
     private JButton btnBuscarFechar;
     private JTextArea txtInfoOrdemFechar;
@@ -58,7 +55,6 @@ public class OrdemServicoFrame extends JFrame {
     }
 
     private void inicializarComponentes() {
-        // Aba Incluir
         txtCpfCnpjCliente = new JTextField(15);
         cmbPrecoBase = new JComboBox<>(new String[]{
                 "1 - Manutenção Normal",
@@ -71,7 +67,6 @@ public class OrdemServicoFrame extends JFrame {
         btnIncluir = new JButton("Incluir Ordem");
         btnLimparIncluir = new JButton("Limpar");
 
-        // Aba Cancelar
         txtNumeroOrdemCancelar = new JTextField(30);
         btnBuscarCancelar = new JButton("Buscar");
         txtInfoOrdemCancelar = new JTextArea(5, 40);
@@ -82,7 +77,6 @@ public class OrdemServicoFrame extends JFrame {
         btnCancelar.setEnabled(false);
         btnLimparCancelar = new JButton("Limpar");
 
-        // Aba Fechar
         txtNumeroOrdemFechar = new JTextField(30);
         btnBuscarFechar = new JButton("Buscar");
         txtInfoOrdemFechar = new JTextArea(5, 40);
@@ -98,15 +92,12 @@ public class OrdemServicoFrame extends JFrame {
     private void configurarLayout() {
         JTabbedPane tabbedPane = new JTabbedPane();
 
-        // Aba Incluir
         JPanel pnlIncluir = criarPainelIncluir();
         tabbedPane.addTab("Incluir Ordem", pnlIncluir);
 
-        // Aba Cancelar
         JPanel pnlCancelar = criarPainelCancelar();
         tabbedPane.addTab("Cancelar Ordem", pnlCancelar);
 
-        // Aba Fechar
         JPanel pnlFechar = criarPainelFechar();
         tabbedPane.addTab("Fechar Ordem", pnlFechar);
 
@@ -147,7 +138,6 @@ public class OrdemServicoFrame extends JFrame {
         JPanel painel = new JPanel(new BorderLayout(10, 10));
         painel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Painel de busca
         JPanel pnlBusca = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pnlBusca.setBorder(BorderFactory.createTitledBorder("Buscar Ordem"));
         pnlBusca.add(new JLabel("Número da Ordem:"));
@@ -156,7 +146,6 @@ public class OrdemServicoFrame extends JFrame {
 
         painel.add(pnlBusca, BorderLayout.NORTH);
 
-        // Painel central com informações
         JPanel pnlCentro = new JPanel(new BorderLayout(10, 10));
 
         JPanel pnlInfo = new JPanel(new BorderLayout());
@@ -175,7 +164,6 @@ public class OrdemServicoFrame extends JFrame {
 
         painel.add(pnlCentro, BorderLayout.CENTER);
 
-        // Botões
         JPanel pnlBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER));
         pnlBotoes.add(btnCancelar);
         pnlBotoes.add(btnLimparCancelar);
@@ -189,7 +177,6 @@ public class OrdemServicoFrame extends JFrame {
         JPanel painel = new JPanel(new BorderLayout(10, 10));
         painel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Painel de busca
         JPanel pnlBusca = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pnlBusca.setBorder(BorderFactory.createTitledBorder("Buscar Ordem"));
         pnlBusca.add(new JLabel("Número da Ordem:"));
@@ -198,7 +185,6 @@ public class OrdemServicoFrame extends JFrame {
 
         painel.add(pnlBusca, BorderLayout.NORTH);
 
-        // Painel central
         JPanel pnlCentro = new JPanel(new BorderLayout(10, 10));
 
         JPanel pnlInfo = new JPanel(new BorderLayout());
@@ -222,7 +208,6 @@ public class OrdemServicoFrame extends JFrame {
 
         painel.add(pnlCentro, BorderLayout.CENTER);
 
-        // Botões
         JPanel pnlBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER));
         pnlBotoes.add(btnFechar);
         pnlBotoes.add(btnLimparFechar);
@@ -233,22 +218,18 @@ public class OrdemServicoFrame extends JFrame {
     }
 
     private void configurarAcoes() {
-        // Aba Incluir
         btnIncluir.addActionListener(this::incluirOrdem);
         btnLimparIncluir.addActionListener(e -> limparCamposIncluir());
 
-        // Aba Cancelar
         btnBuscarCancelar.addActionListener(this::buscarOrdemParaCancelar);
         btnCancelar.addActionListener(this::cancelarOrdem);
         btnLimparCancelar.addActionListener(e -> limparCamposCancelar());
 
-        // Aba Fechar
         btnBuscarFechar.addActionListener(this::buscarOrdemParaFechar);
         btnFechar.addActionListener(this::fecharOrdem);
         btnLimparFechar.addActionListener(e -> limparCamposFechar());
     }
 
-    // ===== MÉTODOS ABA INCLUIR =====
     private void incluirOrdem(ActionEvent e) {
         String cpfCnpj = txtCpfCnpjCliente.getText().replaceAll("[^0-9]", "");
         String precoStr = cmbPrecoBase.getSelectedItem().toString();
@@ -277,7 +258,6 @@ public class OrdemServicoFrame extends JFrame {
         txtVendedor.setText("");
     }
 
-    // ===== MÉTODOS ABA CANCELAR =====
     private void buscarOrdemParaCancelar(ActionEvent e) {
         String numeroOrdem = txtNumeroOrdemCancelar.getText().trim();
 
@@ -346,7 +326,6 @@ public class OrdemServicoFrame extends JFrame {
         ordemParaCancelar = null;
     }
 
-    // ===== MÉTODOS ABA FECHAR =====
     private void buscarOrdemParaFechar(ActionEvent e) {
         String numeroOrdem = txtNumeroOrdemFechar.getText().trim();
 
@@ -423,7 +402,6 @@ public class OrdemServicoFrame extends JFrame {
         ordemParaFechar = null;
     }
 
-    // ===== MÉTODOS AUXILIARES =====
     private void exibirInformacoesOrdem(OrdemServico ordem, JTextArea textArea) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
